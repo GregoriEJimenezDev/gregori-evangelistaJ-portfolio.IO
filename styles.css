@@ -168,6 +168,10 @@ a {
     transform: translateY(-1px);
 }
 
+.nav-social .whatsapp-nav:hover {
+    color: #25d366;
+}
+
 .nav-social svg {
     width: 1.55rem;
     height: 1.55rem;
