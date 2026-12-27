@@ -5,6 +5,17 @@
     if (!canvas || !hero || !context) return;
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let palette;
+    function updatePalette() {
+        const styles = getComputedStyle(document.documentElement);
+        const value = (name) => styles.getPropertyValue(`--scene-${name}`).trim();
+        palette = {
+            primary: value('primary'), secondary: value('secondary'),
+            highlight: value('highlight'), grid: value('grid'), glow: value('glow'),
+            light: document.documentElement.dataset.theme === 'light',
+        };
+    }
+    updatePalette();
     const tokens = ['const', '=>', '{}', '</>', '0x', 'int', 'fn', '[]', '01', 'return', '.NET', '::', 'async', 'await', 'var'];
     let seed = 4217;
     const random = () => {
@@ -61,7 +72,7 @@
             phase: random() * Math.PI * 2,
             token: tokens[index % tokens.length],
             size: 10 + random() * 4,
-            color: index % 4 === 0 ? '167,139,250' : index % 3 === 0 ? '56,189,248' : '45,212,191',
+            colorIndex: index % 4 === 0 ? 'highlight' : index % 3 === 0 ? 'secondary' : 'primary',
         };
     });
     const stars = Array.from({ length: 85 }, () => ({ x: random(), y: random(), size: 0.6 + random() * 1.3, phase: random() * 6 }));
@@ -112,23 +123,23 @@
 
         context.clearRect(0, 0, width, height);
         const glow = context.createRadialGradient(centerX, centerY, 0, centerX, centerY, scale * 2.7);
-        glow.addColorStop(0, 'rgba(20,184,166,0.17)');
-        glow.addColorStop(0.48, 'rgba(37,99,235,0.09)');
-        glow.addColorStop(1, 'rgba(8,13,25,0)');
+        glow.addColorStop(0, `rgba(${palette.glow},${palette.light ? 0.2 : 0.24})`);
+        glow.addColorStop(0.48, `rgba(${palette.secondary},0.09)`);
+        glow.addColorStop(1, `rgba(${palette.glow},0)`);
         context.fillStyle = glow;
         context.fillRect(0, 0, width, height);
 
         stars.forEach((star) => {
             const opacity = 0.18 + 0.15 * Math.sin((still ? 0 : time * 0.7) + star.phase);
-            context.fillStyle = `rgba(148,210,255,${opacity})`;
+            context.fillStyle = `rgba(${palette.grid},${opacity})`;
             context.fillRect(star.x * width, star.y * height, star.size, star.size);
         });
 
         // A projected floor grid anchors the tower in the same 3D space.
         for (let i = -5; i <= 5; i++) {
             const n = i * 0.55;
-            line({ x: n, y: -1.9, z: -2.75 }, { x: n, y: -1.9, z: 2.75 }, 'rgba(56,189,248,0.12)', 0.7);
-            line({ x: -2.75, y: -1.9, z: n }, { x: 2.75, y: -1.9, z: n }, 'rgba(56,189,248,0.12)', 0.7);
+            line({ x: n, y: -1.9, z: -2.75 }, { x: n, y: -1.9, z: 2.75 }, `rgba(${palette.grid},0.22)`, 0.7);
+            line({ x: -2.75, y: -1.9, z: n }, { x: 2.75, y: -1.9, z: n }, `rgba(${palette.grid},0.22)`, 0.7);
         }
 
         // The glass walls and illuminated windows appear as each floor is built.
@@ -152,7 +163,7 @@
                 context.closePath();
             };
             polygon(corners);
-            context.fillStyle = `rgba(14,116,144,${0.16 * opacity})`;
+            context.fillStyle = `rgba(${palette.secondary},${0.18 * opacity})`;
             context.fill();
             for (let column = 0; column < 5; column++) {
                 for (let row = 0; row < 2; row++) {
@@ -160,7 +171,7 @@
                     const v = 0.15 + row * 0.38;
                     polygon([onWall(u, v), onWall(u + 0.12, v), onWall(u + 0.12, v + 0.22), onWall(u, v + 0.22)]);
                     const lit = (column + row * 2 + side + level) % 4 !== 0;
-                    context.fillStyle = lit ? `rgba(45,212,191,${0.28 * opacity})` : `rgba(56,189,248,${0.09 * opacity})`;
+                    context.fillStyle = lit ? `rgba(${palette.primary},${0.3 * opacity})` : `rgba(${palette.secondary},${0.12 * opacity})`;
                     context.fill();
                 }
             }
@@ -173,7 +184,7 @@
             context.beginPath();
             points.forEach((point, index) => index ? context.lineTo(point.x, point.y) : context.moveTo(point.x, point.y));
             context.closePath();
-            context.fillStyle = `rgba(34,211,238,${0.045 * opacity})`;
+            context.fillStyle = `rgba(${palette.primary},${0.07 * opacity})`;
             context.fill();
         });
 
@@ -182,7 +193,7 @@
             const opacity = progress * fade;
             if (opacity <= 0) return;
             const end = interpolate(a, b, progress);
-            const color = kind === 'core' ? '167,139,250' : kind === 'brace' ? '56,189,248' : '45,212,191';
+            const color = kind === 'core' ? palette.highlight : kind === 'brace' ? palette.secondary : palette.primary;
             context.save();
             context.shadowColor = `rgba(${color},${0.8 * opacity})`;
             context.shadowBlur = kind === 'brace' ? 5 : 12;
@@ -208,12 +219,12 @@
                 context.beginPath();
                 context.moveTo(tail.x, tail.y);
                 context.lineTo(point.x, point.y);
-                context.strokeStyle = `rgba(${fragment.color},${opacity * 0.45})`;
+                context.strokeStyle = `rgba(${palette[fragment.colorIndex]},${opacity * 0.45})`;
                 context.lineWidth = 1;
                 context.stroke();
             }
             context.font = `500 ${Math.max(8, fragment.size * point.perspective)}px monospace`;
-            context.fillStyle = `rgba(${fragment.color},${opacity})`;
+            context.fillStyle = `rgba(${palette[fragment.colorIndex]},${opacity})`;
             context.fillText(fragment.token, point.x, point.y);
         });
     }
@@ -260,6 +271,10 @@
     });
     hero.addEventListener('pointerleave', () => { pointerX = 0; pointerY = 0; });
     document.addEventListener('visibilitychange', syncAnimation);
+    document.addEventListener('site-theme-change', () => {
+        updatePalette();
+        if (reducedMotion.matches) draw(0, true);
+    });
     reducedMotion.addEventListener('change', syncAnimation);
     if ('ResizeObserver' in window) new ResizeObserver(resize).observe(canvas);
     else window.addEventListener('resize', resize);

@@ -150,6 +150,7 @@ function applyLanguage(lang) {
         }
     });
     document.documentElement.lang = lang === 'es' ? 'es' : 'en';
+    document.dispatchEvent(new Event('site-language-change'));
     const btn = document.getElementById('langBtn');
     if (btn) {
         btn.textContent = lang.toUpperCase();
