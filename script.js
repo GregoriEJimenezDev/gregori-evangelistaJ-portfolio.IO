@@ -98,13 +98,13 @@ let currentLang = 'es';
 const projects = [
     { slug: 'medagenda', title: 'MedAgenda', descKey: 'project-1-desc', image: 'medagenda-portada.png', tags: ['C#', '.NET 8', '.NET MAUI', 'EF Core', 'PostgreSQL', 'SignalR'], repo: 'https://github.com/Johanvasquezdev/MedAgenda', featured: true, collaborative: false },
     { slug: 'predictor', title: 'Predictor Consumo Eléctrico', descKey: 'project-5-desc', image: 'ConsumoElectrico.png', tags: ['C#', 'ASP.NET MVC', 'Clean Architecture', 'HTML/CSS', 'Class Library'], repo: 'https://github.com/GregoriEJimenezDev/PredicadorConsumoElectrico', featured: true, collaborative: false },
-    { slug: 'evote360pro', title: 'Evote360Pro', descKey: 'project-7-desc', image: null, tags: ['C#', '.NET', 'Clean Architecture', 'PostgreSQL', 'Entity Framework'], repo: 'https://github.com/GregoriEJimenezDev/Evote360Pro', featured: true, collaborative: false },
+    { slug: 'evote360pro', title: 'Evote360Pro', descKey: 'project-7-desc', image:'Evote.png', tags: ['C#', '.NET', 'Clean Architecture', 'PostgreSQL', 'Entity Framework'], repo: 'https://github.com/GregoriEJimenezDev/Evote360Pro', featured: true, collaborative: false },
     { slug: 'linkup-pro', title: 'LinkUp-Pro', descKey: 'project-6-desc', image: 'linkPro.png', tags: ['C#', 'ASP.NET MVC', 'Clean Architecture', 'SQL Server'], repo: 'https://github.com/GregoriEJimenezDev/LinkUp-Pro', featured: true, collaborative: false },
     { slug: 'voosk', title: 'VOOsk', descKey: 'project-voosk-desc', image: 'voosk-cover.jpg', tags: ['Python', 'FastAPI', 'PostgreSQL', 'React', 'WebSocket', 'Docker'], repo: 'https://github.com/GregoriEJimenezDev/VOOsk.git', featured: true, collaborative: false },
     { slug: 'artemis', title: 'ArtemisBankingPro', descKey: 'project-artemis-desc', image: null, tags: ['C#', '.NET 9', 'EF Core', 'PostgreSQL', 'MediatR', 'JWT'], repo: 'https://github.com/Johanvasquezdev/ArtemisBankingPro.git', featured: true, collaborative: true },
     { slug: 'safemap', title: 'SafeMap RD', descKey: 'project-3-desc', image: 'safemap-portada.png', tags: ['JavaScript', 'Node.js', 'Leaflet', 'HTML/CSS', 'Seguridad'], repo: 'https://github.com/GregoriEJimenezDev/Safety', featured: false, collaborative: false },
     { slug: 'comisiones', title: 'Calculadora de Comisiones', descKey: 'project-4-desc', image: 'CalculadorComision.png', tags: ['JavaScript', 'HTML/CSS', 'Clean Architecture', 'SOLID', 'UX Heuristics'], repo: 'https://github.com/GregoriEJimenezDev/CalculadoraComisionVentas', featured: false, collaborative: false },
-    { slug: 'importcost', title: 'ImportCost-Pro', descKey: 'project-8-desc', image: null, tags: ['C#', '.NET', 'Clean Architecture', 'SQL Server'], repo: 'https://github.com/Johanvasquezdev/ImportCost-Pro', featured: false, collaborative: true },
+    { slug: 'importcost', title: 'ImportCost-Pro', descKey: 'project-8-desc', image:'importCost.png', tags: ['C#', '.NET', 'Clean Architecture', 'SQL Server'], repo: 'https://github.com/Johanvasquezdev/ImportCost-Pro', featured: false, collaborative: true },
 ];
 
 function repoPath(url) {
